@@ -1,9 +1,10 @@
-module Server
+module github.com/ziadhanii/realworld-go-vue/backend/api
 
 go 1.26.0
 
 require (
 	github.com/gofiber/fiber/v3 v3.7.0
+	github.com/joho/godotenv v1.5.1
 	go.mongodb.org/mongo-driver v1.17.10
 )
 
@@ -12,7 +13,6 @@ require (
 	github.com/gofiber/utils/v2 v2.6.6 // indirect
 	github.com/golang/snappy v0.0.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
