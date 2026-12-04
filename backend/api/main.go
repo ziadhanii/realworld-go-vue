@@ -5,9 +5,12 @@ import (
 	"log"
 
 	"github.com/gofiber/fiber/v3"
+	"github.com/joho/godotenv"
 )
 
 func main() {
+	_ = godotenv.Load()
+
 	if err := database.Connect(); err != nil {
 		log.Fatal(err)
 	}
