@@ -3,7 +3,6 @@ package database
 import (
 	"context"
 	"fmt"
-	"os"
 	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"
@@ -13,17 +12,13 @@ import (
 var Client *mongo.Client
 var DB *mongo.Database
 
-func Connect() error {
+// Connect initializes the MongoDB client, verifies connectivity with a ping, and selects the database.
+func Connect(mongoURI, dbName string) error {
 	ctx, cancel := context.WithTimeout(
 		context.Background(),
 		30*time.Second,
 	)
 	defer cancel()
-
-	mongoURI := os.Getenv("MONGO_URI")
-	if mongoURI == "" {
-		return fmt.Errorf("MONGO_URI environment variable is not set")
-	}
 
 	client, err := mongo.Connect(
 		ctx,
@@ -39,9 +34,21 @@ func Connect() error {
 	}
 
 	Client = client
-	DB = client.Database("social")
+	DB = client.Database(dbName)
 
 	fmt.Println("Connected to MongoDB successfully")
 
 	return nil
+}
+
+// Disconnect cleanly closes the MongoDB client connection if initialized.
+func Disconnect() error {
+	if Client == nil {
+		return nil
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	return Client.Disconnect(ctx)
 }

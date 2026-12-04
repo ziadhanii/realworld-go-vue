@@ -1,25 +1,34 @@
 package main
 
 import (
-	"Server/database"
 	"log"
 
 	"github.com/gofiber/fiber/v3"
-	"github.com/joho/godotenv"
+	"github.com/gofiber/fiber/v3/middleware/cors"
+	"github.com/ziadhanii/realworld-go-vue/backend/api/config"
+	"github.com/ziadhanii/realworld-go-vue/backend/api/database"
+	"github.com/ziadhanii/realworld-go-vue/backend/api/routes"
 )
 
 func main() {
-	_ = godotenv.Load()
-
-	if err := database.Connect(); err != nil {
+	cfg, err := config.Load()
+	if err != nil {
 		log.Fatal(err)
 	}
 
+	if err := database.Connect(cfg.MongoURI, cfg.MongoDB); err != nil {
+		log.Fatal(err)
+	}
+	defer func() {
+		if err := database.Disconnect(); err != nil {
+			log.Printf("error disconnecting MongoDB: %v", err)
+		}
+	}()
+
 	app := fiber.New()
+	app.Use(cors.New())
 
-	app.Get("/", func(c fiber.Ctx) error {
-		return c.SendString("Hello, World")
-	})
+	routes.Setup(app)
 
-	log.Fatal(app.Listen(":3000"))
+	log.Fatal(app.Listen(":" + cfg.Port))
 }
