@@ -1,0 +1,23 @@
+basePath: /
+info:
+  contact: {}
+  description: Backend API for RealWorld Vue + Golang Social App.
+  title: RealWorld Social App API
+  version: "1.0"
+paths:
+  /api/health:
+    get:
+      description: Check if the API server is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - health
+swagger: "2.0"

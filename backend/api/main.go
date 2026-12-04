@@ -7,9 +7,14 @@ import (
 	"github.com/gofiber/fiber/v3/middleware/cors"
 	"github.com/ziadhanii/realworld-go-vue/backend/api/config"
 	"github.com/ziadhanii/realworld-go-vue/backend/api/database"
+	_ "github.com/ziadhanii/realworld-go-vue/backend/api/docs"
 	"github.com/ziadhanii/realworld-go-vue/backend/api/routes"
 )
 
+// @title RealWorld Social App API
+// @version 1.0
+// @description Backend API for RealWorld Vue + Golang Social App.
+// @BasePath /
 func main() {
 	cfg, err := config.Load()
 	if err != nil {
