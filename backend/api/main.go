@@ -33,7 +33,9 @@ func main() {
 	app := fiber.New()
 	app.Use(cors.New())
 
-	routes.Setup(app)
+	routes.Setup(app, cfg)
 
+	// swagger docs link
+	log.Printf("Swagger docs available at http://localhost:%s/swagger/index.html", cfg.Port)
 	log.Fatal(app.Listen(":" + cfg.Port))
 }
