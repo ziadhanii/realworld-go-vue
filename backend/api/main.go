@@ -15,6 +15,10 @@ import (
 // @version 1.0
 // @description Backend API for RealWorld Vue + Golang Social App.
 // @BasePath /
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @description Type "Bearer" followed by a space and JWT token.
 func main() {
 	cfg, err := config.Load()
 	if err != nil {

@@ -23,7 +23,9 @@ import (
 // @Param id path string true "User ID"
 // @Success 200 {object} map[string]models.UserResponse
 // @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
 // @Failure 404 {object} map[string]string
+// @Security BearerAuth
 // @Router /api/users/{id} [get]
 func GetUserByID(c fiber.Ctx) error {
 	objID, err := primitive.ObjectIDFromHex(c.Params("id"))
@@ -64,8 +66,10 @@ func GetUserByID(c fiber.Ctx) error {
 // @Param body body models.UpdateUser true "Fields to update"
 // @Success 200 {object} map[string]models.UserResponse
 // @Failure 400 {object} map[string]any
+// @Failure 401 {object} map[string]string
 // @Failure 403 {object} map[string]string
 // @Failure 404 {object} map[string]string
+// @Security BearerAuth
 // @Router /api/users/{id} [put]
 func UpdateUser(c fiber.Ctx) error {
 	objID, err := primitive.ObjectIDFromHex(c.Params("id"))
